@@ -1,0 +1,11 @@
+{
+  "name": "swaptokens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}
