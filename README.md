@@ -4,13 +4,27 @@ EnoxSwap loads tokens from a public community list hosted on GitHub:
 
 > **<https://github.com/enoxswap/swaptokens>** — file: `token.json`
 
-If your token is in that file, it shows up in the swap picker for **every** EnoxSwap user automatically. To get listed, open a pull request.
+If your token is in that file, it shows up in the swap picker for **every** EnoxSwap user automatically. To get listed, use **<https://listing.enoxswap.com>** (no GitHub account needed) or open a pull request yourself.
 
 Supported networks: **BNB Chain, Base, Polygon and Arbitrum One**.
 
 > Don't want to wait? Any user can paste your contract address into the **token picker → "Looking up token…"** panel and tap **Import**. The token will be saved in their browser only.
 
 ---
+
+## ⚡ Easiest way: no GitHub needed
+
+Go to **<https://listing.enoxswap.com>**, pick your network, paste your contract address and submit.
+
+- The page reads your token's name, symbol and decimals directly from the contract.
+- You only need a direct link to your logo (square PNG/SVG, max 100 KB).
+- We open the pull request for you and run the same automatic checks. A maintainer then reviews and merges it.
+
+Prefer to do it yourself, or know your way around GitHub? Follow the manual steps below.
+
+---
+
+## Manual method
 
 ## 1. Fork the repo
 
@@ -131,4 +145,4 @@ Before opening the PR, double-check:
 
 ## Questions?
 
-Open an issue on the `swaptokens` repo or message us on X at @enoxswap.
+Submit your token at <https://listing.enoxswap.com>, open an issue on the `swaptokens` repo, or message us on X at @enoxswap.
