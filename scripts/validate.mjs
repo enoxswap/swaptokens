@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import {
   createPublicClient,
+  defineChain,
   fallback,
   getAddress,
   http,
@@ -27,6 +28,15 @@ const FILE = "token.json";
 const MAX_NEW_PER_PR = 1;
 const MAX_LOGO_BYTES = 100 * 1024;
 const ZERO = "0x0000000000000000000000000000000000000000";
+
+// PulseChain is not in viem's bundled chain list, so define it.
+const pulsechain = defineChain({
+  id: 369,
+  name: "PulseChain",
+  nativeCurrency: { name: "Pulse", symbol: "PLS", decimals: 18 },
+  rpcUrls: { default: { http: ["https://rpc.pulsechain.com"] } },
+  blockExplorers: { default: { name: "PulseScan", url: "https://scan.pulsechain.com" } },
+});
 
 // Supported chains. Several RPCs each: the next one is tried if one fails.
 const CHAINS = {
@@ -68,6 +78,15 @@ const CHAINS = {
       "https://arbitrum.drpc.org",
       "https://1rpc.io/arb",
       "https://arbitrum.gateway.tenderly.co",
+    ],
+  },
+  369: {
+    name: "PulseChain",
+    chain: pulsechain,
+    rpcs: [
+      "https://rpc.pulsechain.com",
+      "https://pulsechain-rpc.publicnode.com",
+      "https://rpc-pulsechain.g4mm4.io",
     ],
   },
 };
@@ -127,7 +146,7 @@ for (const t of list.tokens) {
   for (const k of allowed) if (t[k] === undefined || t[k] === "") fail(t, `missing "${k}"`);
 
   if (!Number.isInteger(t.chainId) || !ALLOWED_CHAINS.includes(t.chainId))
-    fail(t, `chainId must be one of ${ALLOWED_CHAINS.join(", ")} (BNB Chain, Base, Polygon, Arbitrum One)`);
+    fail(t, `chainId must be one of ${ALLOWED_CHAINS.join(", ")} (BNB Chain, Base, Polygon, Arbitrum One, PulseChain)`);
 
   if (typeof t.address !== "string" || !isAddress(t.address, { strict: false })) {
     fail(t, "address is not a valid address");
