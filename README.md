@@ -6,7 +6,7 @@ EnoxSwap loads tokens from a public community list hosted on GitHub:
 
 If your token is in that file, it shows up in the swap picker for **every** EnoxSwap user automatically. To get listed, use **<https://listing.enoxswap.com>** (no GitHub account needed) or open a pull request yourself.
 
-Supported networks: **BNB Chain, Base, Polygon and Arbitrum One**.
+Supported networks: **BNB Chain, Base, Polygon, Arbitrum One and PulseChain**.
 
 > Don't want to wait? Any user can paste your contract address into the **token picker → "Looking up token…"** panel and tap **Import**. The token will be saved in their browser only.
 
@@ -49,12 +49,13 @@ Open `token.json` and add a new object inside the `"tokens"` array. Each entry m
 
 ### Supported chains
 
-| Network      | `chainId` | Block explorer             |
-| ------------ | --------- | -------------------------- |
-| BNB Chain    | `56`      | <https://bscscan.com>      |
-| Base         | `8453`    | <https://basescan.org>     |
-| Polygon      | `137`     | <https://polygonscan.com>  |
-| Arbitrum One | `42161`   | <https://arbiscan.io>      |
+| Network      | `chainId` | Block explorer                |
+| ------------ | --------- | ----------------------------- |
+| BNB Chain    | `56`      | <https://bscscan.com>         |
+| Base         | `8453`    | <https://basescan.org>        |
+| Polygon      | `137`     | <https://polygonscan.com>     |
+| Arbitrum One | `42161`   | <https://arbiscan.io>         |
+| PulseChain   | `369`     | <https://scan.pulsechain.com> |
 
 The same token on two chains needs **two entries** (one per `chainId`), submitted in two separate PRs.
 
@@ -62,7 +63,7 @@ The same token on two chains needs **two entries** (one per `chainId`), submitte
 
 | Field     | Required | Rules                                                                                      |
 | --------- | -------- | ------------------------------------------------------------------------------------------ |
-| `chainId` | yes      | One of `56`, `8453`, `137`, `42161` (see the table above).                                 |
+| `chainId` | yes      | One of `56`, `8453`, `137`, `42161`, `369` (see the table above).                          |
 | `address` | yes      | Checksummed ERC-20 contract address on that chain. Unique per chain.                       |
 | `name`    | yes      | Full token name. Max 40 chars.                                                             |
 | `symbol`  | yes      | Ticker symbol. 2–11 letters/digits. No spaces.                                             |
@@ -94,7 +95,7 @@ The validator tells you if `token.json` is **valid JSON** (and points to the lin
    ```
 2. On your fork, click **Contribute → Open pull request**.
 3. In the PR description, include:
-   - Network (BNB Chain, Base, Polygon or Arbitrum One)
+   - Network (BNB Chain, Base, Polygon, Arbitrum One or PulseChain)
    - Project website
    - Block explorer link to the verified contract
    - Twitter / Telegram / Discord
